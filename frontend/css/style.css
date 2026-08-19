@@ -1,0 +1,85 @@
+:root{
+  --green-1: #13b56a;
+  --green-2: #0b8a53;
+  --mint: #dff7ec;
+  --muted: #6b7a6a;
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",sans-serif;}
+body{
+  background:#f4f4f4;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+/* Main container */
+.card {
+  display:flex;
+  width: 1000px;
+  max-width:95%;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 12px 40px rgba(0,0,0,0.12);
+  background:#fff;
+}
+
+/* Left gradient */
+.panel-left{
+  flex:1;
+  min-width:300px;
+  background:linear-gradient(160deg,var(--green-1),var(--green-2));
+  color:#fff;
+  padding:40px 20px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.panel-left h1{font-size:28px;margin-bottom:10px;font-weight:800;}
+.panel-left span{font-weight:900;}
+.panel-left p{opacity:0.9;margin-bottom:20px;}
+.actions{display:flex;flex-direction:column;gap:10px;}
+.btn-white,.btn-outline{
+  width:150px;padding:12px;border-radius:999px;font-weight:700;cursor:pointer;
+}
+.btn-white{background:#fff;color:var(--green-2);border:none;}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff;}
+
+/* Right form */
+.panel-right{flex:2;padding:40px;background:#fff;}
+.panel-right h2{text-align:center;color:var(--green-2);margin-bottom:20px;font-weight:800;}
+form{max-width:600px;margin:0 auto;}
+
+.row{display:flex;gap:12px;margin-bottom:14px;}
+.col{flex:1;display:flex;flex-direction:column;}
+label.small{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;}
+
+.input-pill{
+  height:46px;border-radius:999px;border:none;
+  padding:0 16px;font-size:15px;background:var(--mint);
+  transition:0.2s;outline:none;
+}
+.input-pill:focus{background:#fff;box-shadow:0 0 6px rgba(19,181,106,0.4);}
+
+.full{margin-bottom:14px;}
+.terms{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:10px 0 20px;}
+.submit-row{text-align:right;}
+button.primary{
+  padding:12px 24px;border:none;border-radius:999px;
+  background:linear-gradient(to right,var(--green-1),var(--green-2));
+  color:#fff;font-weight:700;cursor:pointer;
+}
+button.primary:hover{opacity:0.9;}
+
+.muted{text-align:center;margin-top:10px;font-size:13px;color:#777;}
+.muted a{color:var(--green-2);font-weight:600;text-decoration:none;}
+
+/* Responsive */
+@media(max-width:768px){
+  .card{flex-direction:column;width:95%;}
+  .row{flex-direction:column;}
+}

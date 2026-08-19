@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSteps — EcoCoins Wallet</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g1:#13b56a;--g2:#0b8a53;--g3:#065e38;
+  --accent:#e8faf2;--text:#0f1f17;--muted:#4d6858;
+  --border:#d4ead9;--radius:16px;
+  --shadow:0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.13);
+  --sidebar:260px;--danger:#ef4444;--warn:#f59e0b;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',sans-serif;background:#f0f5f2;color:var(--text);display:flex;min-height:100vh;}
+
+/* ── SIDEBAR (same as dashboard) ── */
+aside{width:var(--sidebar);flex-shrink:0;background:linear-gradient(175deg,var(--g1) 0%,var(--g3) 100%);color:#fff;position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:4px 0 24px rgba(11,138,83,0.22);z-index:100;}
+.sb-brand{padding:26px 22px 20px;border-bottom:1px solid rgba(255,255,255,0.13);display:flex;align-items:center;gap:11px;}
+.sb-brand .leaf{width:38px;height:38px;background:rgba(255,255,255,0.18);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sb-brand-text h2{font-size:17px;font-weight:800;line-height:1.2;}
+.sb-brand-text span{font-size:11px;opacity:.65;font-weight:500;}
+.sb-user{margin:16px 14px;background:rgba(255,255,255,0.12);border-radius:13px;padding:13px 14px;display:flex;align-items:center;gap:11px;}
+.sb-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;font-weight:700;}
+.sb-user-info strong{display:block;font-size:13px;font-weight:700;}
+.sb-user-info span{font-size:11px;opacity:.7;display:flex;align-items:center;gap:4px;}
+.sb-nav{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:3px;}
+.sb-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.5;padding:10px 10px 4px;}
+.nav-link{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;color:rgba(255,255,255,0.82);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .2s;}
+.nav-link .ni{width:32px;height:32px;background:rgba(255,255,255,0.1);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.nav-link:hover{background:rgba(255,255,255,0.12);color:#fff;}
+.nav-link.active,.nav-link.active .ni{background:rgba(255,255,255,0.2);}
+.nav-link.logout{color:rgba(255,255,255,0.6);}
+.nav-link.logout:hover{background:rgba(239,68,68,0.22);color:#fca5a5;}
+.sb-coins-foot{margin:0 14px 14px;background:rgba(255,255,255,0.1);border-radius:13px;padding:13px 14px;border:1px solid rgba(255,255,255,0.15);}
+.sb-coins-foot .label{font-size:11px;opacity:.65;margin-bottom:4px;}
+.sb-coins-foot .amount{font-size:20px;font-weight:800;}
+</style>
+<style>
+/* ── MAIN ── */
+main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:#fff;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,0.05);}
+.topbar h3{font-size:18px;font-weight:800;}
+.topbar p{font-size:13px;color:var(--muted);}
+.content{padding:28px 32px;flex:1;}
+
+/* ── WALLET HERO ── */
+.wallet-hero{
+  background:linear-gradient(135deg,var(--g1) 0%,var(--g3) 100%);
+  border-radius:20px;padding:36px 36px;color:#fff;
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;
+  margin-bottom:28px;box-shadow:0 12px 40px rgba(11,138,83,0.3);
+  position:relative;overflow:hidden;
+}
+.wallet-hero::before{content:'💰';position:absolute;right:160px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.08;}
+.wh-label{font-size:13px;opacity:.8;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.8px;}
+.wh-balance{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:6px;}
+.wh-sub{font-size:14px;opacity:.8;}
+.wh-level{background:rgba(255,255,255,0.18);border-radius:14px;padding:18px 24px;text-align:center;min-width:150px;backdrop-filter:blur(6px);}
+.wh-level .lv-icon{font-size:32px;margin-bottom:6px;}
+.wh-level .lv-name{font-size:13px;font-weight:700;}
+.wh-level .lv-label{font-size:11px;opacity:.75;}
+
+/* ── PROGRESS ── */
+.progress-section{background:#fff;border-radius:var(--radius);padding:24px;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:24px;}
+.ps-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.ps-header h3{font-size:15px;font-weight:700;}
+.ps-pct{font-size:13px;font-weight:700;color:var(--g2);}
+.prog-track{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-bottom:10px;}
+.prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width 1s ease;width:0%;}
+.levels-row{display:flex;gap:8px;flex-wrap:wrap;}
+.lv-chip{padding:5px 12px;border-radius:999px;font-size:11px;font-weight:600;background:#f0f5f2;color:var(--muted);border:1.5px solid var(--border);transition:.2s;}
+.lv-chip.current{background:var(--g1);color:#fff;border-color:var(--g1);}
+.lv-chip.done{background:var(--accent);color:var(--g2);border-color:var(--border);}
+
+/* ── STATS ROW ── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:24px;}
+.mini-stat{background:#fff;border-radius:var(--radius);padding:18px;border:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;}
+.mini-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g1),var(--g2));}
+.mini-stat .ms-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.ms-icon.g{background:#dcfce7;} .ms-icon.a{background:#fef9c3;} .ms-icon.b{background:#dbeafe;} .ms-icon.r{background:#fee2e2;}
+.mini-stat .ms-val{font-size:22px;font-weight:800;color:var(--g2);}
+.mini-stat .ms-lbl{font-size:12px;color:var(--muted);font-weight:500;}
+
+/* ── TRANSACTIONS ── */
+.tx-section{background:#fff;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;}
+.tx-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.tx-header h3{font-size:16px;font-weight:700;}
+.tx-count{font-size:12px;color:var(--muted);background:#f0f5f2;padding:4px 10px;border-radius:999px;font-weight:600;}
+.tx-filter{display:flex;gap:6px;}
+.tf-btn{padding:5px 13px;border-radius:999px;font-size:11px;font-weight:600;border:1.5px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:.2s;}
+.tf-btn.active,.tf-btn:hover{background:var(--g1);border-color:var(--g1);color:#fff;}
+
+.tx-list{max-height:480px;overflow-y:auto;}
+.tx-row{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid #f0f5f2;transition:background .15s;}
+.tx-row:last-child{border-bottom:none;}
+.tx-row:hover{background:#fafcfb;}
+.tx-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.tx-icon.approved{background:#dcfce7;} .tx-icon.pending{background:#fef9c3;} .tx-icon.rejected{background:#fee2e2;}
+.tx-info{flex:1;}
+.tx-info strong{display:block;font-size:14px;font-weight:700;margin-bottom:2px;}
+.tx-info span{font-size:12px;color:var(--muted);}
+.tx-amount{font-size:15px;font-weight:800;}
+.tx-amount.plus{color:var(--g2);}
+.tx-amount.minus{color:var(--danger);}
+.tx-amount.pending{color:var(--warn);}
+.tx-status{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;text-transform:uppercase;margin-top:3px;display:inline-block;}
+.tx-status.approved{background:#dcfce7;color:#15803d;}
+.tx-status.pending{background:#fef9c3;color:#a16207;}
+.tx-status.rejected{background:#fee2e2;color:#b91c1c;}
+
+.tx-empty{text-align:center;padding:56px 24px;color:var(--muted);}
+.tx-empty .icon{font-size:48px;margin-bottom:12px;}
+.tx-empty h4{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.tx-empty p{font-size:13px;}
+
+footer{padding:18px 32px;border-top:1px solid var(--border);background:#fff;text-align:center;font-size:12px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside>
+  <div class="sb-brand">
+    <div class="leaf">🌱</div>
+    <div class="sb-brand-text"><h2>EcoSteps</h2><span>EcoCoins Wallet</span></div>
+  </div>
+  <div class="sb-user">
+    <div class="sb-avatar" id="sbAvatar">🌿</div>
+    <div class="sb-user-info">
+      <strong id="sbName">Loading…</strong>
+      <span>💰 <span id="sbCoins">0</span> EcoCoins</span>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-label">Navigation</div>
+    <a class="nav-link" href="dashboard.html"><div class="ni">🏠</div>Home</a>
+    <a class="nav-link" href="dashboard.html#challenges"><div class="ni">🔥</div>Challenges</a>
+    <a class="nav-link active" href="ecoin.html"><div class="ni">💰</div>EcoCoins</a>
+    <a class="nav-link" href="dashboard.html#profile"><div class="ni">👤</div>Profile</a>
+    <div class="sb-label" style="margin-top:8px;">Account</div>
+    <button class="nav-link logout" id="logoutBtn"><div class="ni">🚪</div>Logout</button>
+  </nav>
+  <div class="sb-coins-foot">
+    <div class="label">Wallet Balance</div>
+    <div class="amount">💰 <span id="sbCoinsBottom">0</span></div>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="topbar">
+    <div>
+      <h3>💰 EcoCoins Wallet</h3>
+      <p>Track your earnings, progress, and transaction history</p>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Wallet hero -->
+    <div class="wallet-hero">
+      <div>
+        <div class="wh-label">Total Balance</div>
+        <div class="wh-balance" id="heroBalance">0</div>
+        <div class="wh-sub">EcoCoins earned from verified challenges</div>
+      </div>
+      <div class="wh-level">
+        <div class="lv-icon" id="heroLvIcon">🌱</div>
+        <div class="lv-name" id="heroLvName">Seedling</div>
+        <div class="lv-label">Current Level</div>
+      </div>
+    </div>
+
+    <!-- Level progress -->
+    <div class="progress-section">
+      <div class="ps-header">
+        <h3>Level Progress</h3>
+        <span class="ps-pct" id="psPct">0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:14px;">
+        <span id="progCurrent">0 coins</span>
+        <span id="progTarget">Next level: 100 coins</span>
+      </div>
+      <div class="levels-row" id="levelsRow"></div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="mini-stat"><div class="ms-icon g">✅</div><div class="ms-val" id="statApproved">0</div><div class="ms-lbl">Approved</div></div>
+      <div class="mini-stat"><div class="ms-icon a">⏳</div><div class="ms-val" id="statPending">0</div><div class="ms-lbl">Pending</div></div>
+      <div class="mini-stat"><div class="ms-icon r">❌</div><div class="ms-val" id="statRejected">0</div><div class="ms-lbl">Rejected</div></div>
+      <div class="mini-stat"><div class="ms-icon b">📋</div><div class="ms-val" id="statTotal">0</div><div class="ms-lbl">Total Submissions</div></div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="tx-section">
+      <div class="tx-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <h3>Transaction History</h3>
+          <span class="tx-count" id="txCount">0 entries</span>
+        </div>
+        <div class="tx-filter">
+          <button class="tf-btn active" data-f="all">All</button>
+          <button class="tf-btn" data-f="Approved">Approved</button>
+          <button class="tf-btn" data-f="Pending">Pending</button>
+          <button class="tf-btn" data-f="Rejected">Rejected</button>
+        </div>
+      </div>
+      <div class="tx-list" id="txList"></div>
+    </div>
+
+  </div>
+  <footer>© 2025 EcoSteps • Every coin represents real eco-action 🌍</footer>
+</main>
+
+<script>
+const API   = "http://localhost:4000/api";
+const token = localStorage.getItem("token");
+if (!token) window.location.href = "login.html";
+
+const LEVELS = [
+  {name:"🌱 Seedling",  icon:"🌱", min:0,    max:100},
+  {name:"🌿 Sprout",    icon:"🌿", min:100,  max:300},
+  {name:"🌳 Tree Hugger",icon:"🌳",min:300,  max:600},
+  {name:"♻️ Recycler",  icon:"♻️", min:600,  max:1000},
+  {name:"🌍 Eco Warrior",icon:"🌍",min:1000, max:2000},
+  {name:"⚡ Green Legend",icon:"⚡",min:2000, max:Infinity}
+];
+function getLevel(c){return LEVELS.find(l=>c>=l.min&&c<l.max)||LEVELS[LEVELS.length-1];}
+
+let allProofs = [];
+
+async function init() {
+  const res = await fetch(`${API}/auth/me`, {headers:{Authorization:"Bearer "+token}});
+  if (res.status===401) return window.location.href="login.html";
+  const user = await res.json();
+
+  const coins   = user.ecoCoins || 0;
+  const proofs  = user.proofs   || [];
+  const lvl     = getLevel(coins);
+  const pct     = lvl.max===Infinity ? 100 : Math.round(((coins-lvl.min)/(lvl.max-lvl.min))*100);
+
+  /* Sidebar */
+  document.getElementById("sbName").textContent    = user.name;
+  document.getElementById("sbAvatar").textContent  = user.name?.charAt(0).toUpperCase()||"🌿";
+  document.getElementById("sbCoins").textContent   = coins;
+  document.getElementById("sbCoinsBottom").textContent = coins;
+
+  /* Wallet hero */
+  animateCount("heroBalance", coins);
+  document.getElementById("heroLvIcon").textContent = lvl.icon;
+  document.getElementById("heroLvName").textContent = lvl.name.replace(/^\S+\s/,"");
+
+  /* Progress */
+  document.getElementById("psPct").textContent       = pct + "%";
+  document.getElementById("progFill").style.width    = pct + "%";
+  document.getElementById("progCurrent").textContent = coins + " coins";
+  document.getElementById("progTarget").textContent  = lvl.max===Infinity ? "🎉 Max level reached!" : "Next level: "+lvl.max+" coins";
+
+  /* Level chips */
+  const row = document.getElementById("levelsRow");
+  LEVELS.forEach(l => {
+    const chip = document.createElement("span");
+    chip.className = "lv-chip" + (l===lvl?" current":coins>=l.min?" done":"");
+    chip.textContent = l.name;
+    row.appendChild(chip);
+  });
+
+  /* Stats */
+  const approved = proofs.filter(p=>p.status==="Approved").length;
+  const pending  = proofs.filter(p=>p.status==="Pending").length;
+  const rejected = proofs.filter(p=>p.status==="Rejected").length;
+  document.getElementById("statApproved").textContent = approved;
+  document.getElementById("statPending").textContent  = pending;
+  document.getElementById("statRejected").textContent = rejected;
+  document.getElementById("statTotal").textContent    = proofs.length;
+
+  /* Transactions — fetch challenge names */
+  const chRes    = await fetch(`${API}/challenges`, {headers:{Authorization:"Bearer "+token}});
+  const challenges = chRes.ok ? await chRes.json() : [];
+  const chMap    = {};
+  challenges.forEach(c => chMap[c._id] = c);
+
+  allProofs = proofs.map(p => ({
+    ...p,
+    challengeTitle: chMap[p.challengeId]?.title || "Unknown Challenge",
+    eCoins:         chMap[p.challengeId]?.eCoins || 0
+  })).sort((a,b) => new Date(b.submittedAt||0) - new Date(a.submittedAt||0));
+
+  renderTx("all");
+
+  /* Filter buttons */
+  document.querySelectorAll(".tf-btn").forEach(btn =>
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tf-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTx(btn.dataset.f);
+    })
+  );
+}
+
+function renderTx(filter) {
+  const list = document.getElementById("txList");
+  const data = filter==="all" ? allProofs : allProofs.filter(p=>p.status===filter);
+  document.getElementById("txCount").textContent = data.length + " entries";
+
+  if (!data.length) {
+    list.innerHTML = `<div class="tx-empty"><div class="icon">📭</div><h4>No transactions yet</h4><p>Complete challenges and get them approved to see your history.</p></div>`;
+    return;
+  }
+
+  const icons   = {Approved:"✅",Pending:"⏳",Rejected:"❌"};
+  const classes = {Approved:"approved",Pending:"pending",Rejected:"rejected"};
+
+  list.innerHTML = data.map(p => {
+    const date = p.submittedAt ? new Date(p.submittedAt).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "—";
+    const amtClass = p.status==="Approved"?"plus":p.status==="Pending"?"pending":"minus";
+    const amtText  = p.status==="Approved"? "+"+p.eCoins : p.status==="Pending"? "~"+p.eCoins : "—";
+    return `
+    <div class="tx-row">
+      <div class="tx-icon ${classes[p.status]}">${icons[p.status]||"📋"}</div>
+      <div class="tx-info">
+        <strong>${p.challengeTitle}</strong>
+        <span>${date}</span>
+        <span class="tx-status ${classes[p.status]}">${p.status}</span>
+      </div>
+      <div class="tx-amount ${amtClass}">${amtText} 💰</div>
+    </div>`;
+  }).join("");
+}
+
+function animateCount(id, target) {
+  const el = document.getElementById(id);
+  let cur = 0;
+  const step = Math.max(1, Math.floor(target / 60));
+  const iv = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = cur;
+    if (cur >= target) clearInterval(iv);
+  }, 20);
+}
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("token"); localStorage.removeItem("role");
+  window.location.href = "login.html";
+});
+
+init();
+</script>
+</body>
+</html>

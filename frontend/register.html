@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSteps — Create Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#13b56a;--g2:#0b8a53;--g3:#065e38;--accent:#e8faf2;--text:#0f1f17;--muted:#4d6858;--border:#d4ead9;--danger:#ef4444;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',sans-serif;min-height:100vh;display:flex;background:#f0fdf7;}
+
+/* LEFT PANEL */
+.panel-left{
+  width:400px;flex-shrink:0;
+  background:linear-gradient(160deg,var(--g1) 0%,var(--g3) 100%);
+  color:#fff;padding:52px 40px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.panel-left::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.07);}
+.panel-left::after{content:'';position:absolute;bottom:-60px;left:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.left-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;text-decoration:none;color:#fff;}
+.left-brand .leaf{width:34px;height:34px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.left-body{position:relative;z-index:1;}
+.left-body h1{font-size:32px;font-weight:900;letter-spacing:-1px;line-height:1.2;margin-bottom:14px;}
+.left-body p{font-size:15px;opacity:.82;line-height:1.7;margin-bottom:32px;}
+.perks{display:flex;flex-direction:column;gap:14px;}
+.perk{display:flex;align-items:flex-start;gap:12px;}
+.perk-icon{width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;margin-top:1px;}
+.perk-text strong{display:block;font-size:14px;font-weight:700;}
+.perk-text span{font-size:12px;opacity:.75;}
+.left-foot{font-size:12px;opacity:.55;position:relative;z-index:1;}
+</style>
+</head>
+<style>
+/* RIGHT PANEL */
+.panel-right{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 44px;background:#fff;overflow-y:auto;}
+.form-box{width:100%;max-width:480px;}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:32px;transition:.2s;}
+.back-link:hover{color:var(--g2);}
+.form-box h2{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px;color:var(--text);}
+.form-box .subtitle{font-size:14px;color:var(--muted);margin-bottom:30px;}
+
+/* Progress steps */
+.progress-steps{display:flex;align-items:center;gap:0;margin-bottom:32px;}
+.ps{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--muted);}
+.ps .dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#f0f5f2;border:2px solid var(--border);transition:.3s;}
+.ps.active .dot{background:var(--g1);border-color:var(--g1);color:#fff;}
+.ps.done .dot{background:var(--g2);border-color:var(--g2);color:#fff;}
+.ps-line{flex:1;height:2px;background:var(--border);margin:0 8px;transition:.3s;}
+.ps-line.active{background:var(--g1);}
+
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:7px;}
+.field-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.input-wrap{position:relative;}
+.input-wrap .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none;}
+input.fi{
+  width:100%;padding:12px 14px 12px 42px;
+  border-radius:11px;border:1.5px solid var(--border);
+  background:#f8fdf9;font-family:'Poppins',sans-serif;font-size:14px;color:var(--text);
+  transition:.25s;outline:none;
+}
+input.fi:focus{border-color:var(--g1);background:#fff;box-shadow:0 0 0 4px rgba(19,181,106,0.12);}
+input.fi::placeholder{color:#a3b8ab;}
+input.fi.error{border-color:var(--danger);background:#fff8f8;}
+
+.strength-bar{height:4px;border-radius:999px;background:#e5e7eb;margin-top:8px;overflow:hidden;}
+.strength-fill{height:100%;width:0;border-radius:999px;transition:.4s;}
+.strength-label{font-size:11px;margin-top:4px;font-weight:600;}
+
+.terms-row{display:flex;align-items:flex-start;gap:10px;margin:16px 0 24px;font-size:13px;color:var(--muted);}
+.terms-row input[type=checkbox]{accent-color:var(--g1);width:15px;height:15px;flex-shrink:0;margin-top:2px;}
+.terms-row a{color:var(--g2);font-weight:600;text-decoration:none;}
+.terms-row a:hover{text-decoration:underline;}
+
+.btn-submit{
+  width:100%;padding:14px;border-radius:12px;
+  background:linear-gradient(135deg,var(--g1),var(--g2));
+  color:#fff;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;
+  border:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(19,181,106,0.35);transition:.25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(19,181,106,0.45);}
+.spinner{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.error-msg{background:#fef2f2;border:1px solid #fecaca;color:var(--danger);border-radius:10px;padding:11px 14px;font-size:13px;font-weight:500;margin-bottom:18px;display:none;align-items:center;gap:8px;}
+.error-msg.show{display:flex;}
+
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:#c4d4cc;font-size:13px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.login-link{text-align:center;font-size:14px;color:var(--muted);}
+.login-link a{color:var(--g2);font-weight:700;text-decoration:none;}
+.login-link a:hover{text-decoration:underline;}
+
+@media(max-width:860px){
+  body{flex-direction:column;}
+  .panel-left{width:100%;padding:32px 28px;}
+  .left-body h1{font-size:24px;}
+  .perks{display:none;}
+  .panel-right{padding:32px 24px;}
+  .field-row2{grid-template-columns:1fr;}
+}
+</style>
+
+<div class="panel-left">
+  <a class="left-brand" href="index.html"><div class="leaf">🌱</div>EcoSteps</a>
+  <div class="left-body">
+    <h1>Join the<br>green revolution 🌍</h1>
+    <p>Create your free account and start earning EcoCoins for real-world eco actions today.</p>
+    <div class="perks">
+      <div class="perk">
+        <div class="perk-icon">🔥</div>
+        <div class="perk-text"><strong>Daily Challenges</strong><span>New eco-tasks every day</span></div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">📸</div>
+        <div class="perk-text"><strong>Proof Upload</strong><span>Submit photos as evidence</span></div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">✅</div>
+        <div class="perk-text"><strong>Admin Verified</strong><span>Trusted review process</span></div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">💰</div>
+        <div class="perk-text"><strong>Earn EcoCoins</strong><span>Rewarded on every approval</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="left-foot">© 2025 EcoSteps • Free forever for eco-champions</div>
+</div>
+
+<div class="panel-right">
+  <div class="form-box">
+    <a href="index.html" class="back-link">← Back to home</a>
+    <h2>Create your account</h2>
+    <p class="subtitle">It's free. No credit card needed. Start earning today.</p>
+
+    <div class="error-msg" id="errorMsg">⚠️ <span id="errorText">Something went wrong.</span></div>
+
+    <form id="registerForm" novalidate>
+      <div class="field-row2">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <div class="input-wrap">
+            <span class="ico">👤</span>
+            <input class="fi" type="text" id="name" placeholder="Aarav Sharma" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <span class="ico">@</span>
+            <input class="fi" type="text" id="username" placeholder="aarav_eco" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <div class="input-wrap">
+          <span class="ico">✉️</span>
+          <input class="fi" type="email" id="email" placeholder="you@example.com" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <span class="ico">🔒</span>
+          <input class="fi" type="password" id="password" placeholder="Min. 6 characters" required>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <div class="strength-label" id="strengthLabel" style="color:#a3b8ab;"></div>
+      </div>
+
+      <div class="terms-row">
+        <input type="checkbox" id="terms" required>
+        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span id="btnText">Create Account →</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+    </form>
+
+    <div class="divider">or</div>
+    <div class="login-link">Already have an account? <a href="login.html">Sign in</a></div>
+  </div>
+</div>
+
+<script>
+const API_URL = "http://localhost:4000/api";
+
+/* Password strength meter */
+const pwInput = document.getElementById("password");
+const sFill   = document.getElementById("strengthFill");
+const sLabel  = document.getElementById("strengthLabel");
+const colors  = ["#ef4444","#f97316","#eab308","#13b56a"];
+const labels  = ["Weak","Fair","Good","Strong"];
+
+pwInput.addEventListener("input", () => {
+  const v = pwInput.value;
+  let score = 0;
+  if (v.length >= 6) score++;
+  if (v.length >= 10) score++;
+  if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+  score = Math.min(score, 3);
+  const pct = v.length ? ((score + 1) / 4) * 100 : 0;
+  sFill.style.width  = pct + "%";
+  sFill.style.background = colors[score];
+  sLabel.style.color = colors[score];
+  sLabel.textContent = v.length ? labels[score] : "";
+});
+
+/* Form submit */
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name     = document.getElementById("name").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const email    = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const terms    = document.getElementById("terms").checked;
+  const btn      = document.getElementById("submitBtn");
+  const spinner  = document.getElementById("spinner");
+  const btnText  = document.getElementById("btnText");
+  const errorMsg = document.getElementById("errorMsg");
+  const errorTxt = document.getElementById("errorText");
+
+  errorMsg.classList.remove("show");
+
+  if (!terms) {
+    errorTxt.textContent = "Please accept the Terms of Service to continue.";
+    errorMsg.classList.add("show"); return;
+  }
+  if (password.length < 6) {
+    errorTxt.textContent = "Password must be at least 6 characters.";
+    errorMsg.classList.add("show"); return;
+  }
+
+  btn.disabled = true; btnText.textContent = "Creating account…"; spinner.style.display = "block";
+
+  try {
+    const res  = await fetch(`${API_URL}/auth/signup`, {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ name, username, email, password })
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("role",  data.user.role);
+      window.location.href = data.user.role === "admin" ? "admin.html" : "dashboard.html";
+    } else {
+      errorTxt.textContent = data.msg || "Registration failed. Please try again.";
+      errorMsg.classList.add("show");
+      btn.disabled = false; btnText.textContent = "Create Account →"; spinner.style.display = "none";
+    }
+  } catch (err) {
+    errorTxt.textContent = "Network error. Please try again.";
+    errorMsg.classList.add("show");
+    btn.disabled = false; btnText.textContent = "Create Account →"; spinner.style.display = "none";
+  }
+});
+</script>
+</body>
+</html>
